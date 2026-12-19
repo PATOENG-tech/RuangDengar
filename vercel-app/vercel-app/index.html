@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>RuangDengar · Pemutar Musik</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css?v=090" />
+  </head>
+  <body>
+    <script>
+    if(!document.querySelector('meta[name=guest]')&&!new URLSearchParams(location.search).has('musik'))document.body.classList.add('entering')
+    </script>
+    <div id="entry" hidden></div>
+    <template id="entrance"><div id="lobby">
+<div id="discs" aria-hidden="true"></div>
+<header><span class="edition"><b>RD</b> &nbsp; / &nbsp; STEREO</span><button id="motion" aria-pressed="false">Jeda animasi</button><button id="sound" aria-pressed="false"><i></i><span id="soundLabel">Suara mati</span></button></header>
+<main>
+<section id="intro">
+<button id="emblem" aria-label="Masuk ke RuangDengar"><span id="model"></span></button>
+<h1>RuangDengar</h1>
+<button id="enter">Ketuk logo untuk mulai <span>→</span></button>
+</section>
+<section id="login" inert>
+<form id="access">
+<button type="button" id="back">← &nbsp; Kembali</button>
+<h2>Pilih musik<span>.</span></h2>
+<p id="fast">Dengarkan 9 lagu demo atau buka FLAC milikmu. File pribadi diputar di perangkat ini tanpa diunggah.</p>
+<button id="signin" type="button">Dengarkan demo <span>→</span></button>
+<button id="demo" type="button">Buka musik saya</button>
+<div id="status" role="status"></div>
+</form>
+</section>
+</main>
+<div id="foot"><span>01 &nbsp; / &nbsp; 03</span><i></i><span>RUANG DENGAR &nbsp; • &nbsp; VOL. 01</span></div>
+</div>
+</template>
+    <aside>
+      <button class="brand" onclick="go('home')">
+        <span class="logo"><img src="assets/mark.svg" alt="" /></span>RuangDengar
+      </button>
+      <div id="side"></div>
+      <div class="push"></div>
+      <button class="nav" onclick="setup()">
+        <i data-i="settings"></i>Pengaturan
+      </button>
+    </aside>
+    <main>
+      <header>
+        <div class="arrows">
+          <button aria-label="Kembali" onclick="back(-1)" id="prev">
+            <i data-i="chevron-left"></i></button
+          ><button aria-label="Maju" id="next" onclick="back(1)">
+            <i data-i="chevron-right"></i>
+          </button>
+        </div>
+        <button class="mobilebrand" onclick="go('home')">
+          <span class="logo"><img src="assets/mark.svg" alt="" /></span
+          >RuangDengar
+        </button>
+        <label class="search"
+          ><i data-i="search"></i
+          ><input
+            type="search"
+            placeholder="Cari lagu, artis, atau album"
+            id="q"
+            aria-label="Cari musik"
+          /><kbd>/</kbd></label
+        >
+        <div class="push"></div>
+        <button class="drop" onclick="sources()"><i data-i="folder-open"></i>Buka musik</button><button id="avatar" onclick="setup()" aria-label="Pengaturan profil">
+          A
+        </button>
+      </header>
+      <section id="content" tabindex="-1" aria-label="Konten musik"><p class="empty">Memuat RuangDengar 0.9.0… Jika rak belum muncul, tekan Ctrl + F5.</p></section>
+    </main>
+    <footer>
+      <div class="song" id="now"></div>
+      <div class="player">
+        <div class="controls" id="controls"></div>
+        <div class="timeline">
+          <span id="elapsed">0:00</span
+          ><input
+            aria-label="Posisi lagu"
+            type="range"
+            id="progress"
+            value="0"
+            max="1000"
+          /><span id="length">0:00</span>
+        </div>
+      </div>
+      <div class="extras">
+        <button aria-label="Antrean" onclick="go('queue')">
+          <i data-i="list-music"></i></button
+        ><button aria-label="Volume" id="mute" onclick="muteAudio()"></button
+        ><input id="vol" aria-label="Volume" type="range" value="60" /><button
+          aria-label="Layar pemutar"
+          onclick="expanded()"
+        >
+          <i data-i="maximize-2"></i>
+        </button>
+      </div>
+    </footer>
+    <nav id="bottom"></nav>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <input hidden id="folder" type="file" multiple webkitdirectory />
+    <input hidden id="files" type="file" multiple accept=".flac,audio/flac" />
+    <script src="assets/riak.js?v=090"></script>
+    <script src="icons.js?v=090"></script>
+    <script src="assets/press.js?v=090"></script>
+    <script src="assets/spectrum.js?v=090"></script>
+    <script src="assets/collection.js"></script>
+    <script src="assets/deck.js"></script>
+    
+    <script src="app.js?v=090"></script>
+    <script type="module" src="assets/lobi.js?v=090"></script>
+  </body>
+</html>
