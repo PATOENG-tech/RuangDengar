@@ -14,7 +14,7 @@ function deck(){
  </div>`
 }
 function menu(){
- box("RuangDengar",opt("compass","Jelajahi","go('browse')")+opt("heart","Lagu disukai","go('likes')")+opt("history","Riwayat putar","go('recent')")+opt("list-music","Antrean","go('queue')")+opt("circle-plus","Buat playlist","newList()")+opt("folder-open","Buka musik","sources()")+opt("settings","Pengaturan","setup()"))
+ box("RuangDengar",opt("compass","Jelajahi","go('browse')")+opt("heart","Lagu disukai","go('likes')")+opt("history","Riwayat putar","go('recent')")+opt("list-music","Antrean","go('queue')")+opt("circle-plus","Buat playlist","newList()")+opt("folder-open","Buka musik","sources()")+opt("user","Pembuat RuangDengar","showCreators()")+opt("settings","Pengaturan","setup()"))
 }
 let inserted=-1,requestNo=0,changing=false,resumeAfter=true,previousDisc=-1,startedAt=0,origin=null;
 const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');

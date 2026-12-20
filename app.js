@@ -897,6 +897,10 @@ function resetRoute() {
 const server =
   location.protocol.startsWith("http") &&
   document.querySelector("meta[name=rd-server]")?.content === "active";
+function showCreators() {
+  box("Pembuat RuangDengar", document.getElementById("creator-list").innerHTML, "creators");
+}
+
 function setup() {
   box(
     "Pengaturan",
@@ -904,6 +908,7 @@ function setup() {
       esc(profile) +
       '" required></label><button class="secondary">Simpan nama</button></form>' +
       opt("disc-3",reducedMotion.matches?"Aktifkan animasi CD":"Matikan animasi CD","setMotion()")+
+      opt("user","Pembuat RuangDengar","showCreators()") +
       section("Sumber musik") +
       "<p>" +
       {

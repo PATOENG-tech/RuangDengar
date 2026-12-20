@@ -1268,3 +1268,9 @@ body.entering #toast{visibility:hidden}
 @media(pointer:coarse){.functions button,.operate button,.controls button,.cut button,.row button{min-height:44px;min-width:44px}}
 .libraryInfo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:-4px 0 15px}
 .libraryInfo button{text-decoration:underline;text-underline-offset:4px;padding:8px 0;font-size:14px;color:var(--ink)}
+
+.rd-creators{margin:22px 0 0}
+.rd-creators dt{font-size:13px;font-weight:700;color:#45695f;margin:0 0 8px}
+.rd-creators dt:first-child{color:#93420d}
+.rd-creators dt:not(:first-child){padding-top:18px;border-top:1px solid #16372e26;margin-top:20px}
+.rd-creators dd{margin:0 0 9px;font-size:clamp(15px,4vw,19px);font-weight:750;line-height:1.45;letter-spacing:-.02em}

@@ -8,7 +8,7 @@
     />
     <title>RuangDengar · 0.9.0</title>
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="stylesheet" href="style.css?v=090" />
+    <link rel="stylesheet" href="style.css?v=091" />
   </head>
   <body>
     <script>
@@ -23,6 +23,12 @@
 <button id="emblem" aria-label="Masuk ke RuangDengar"><span id="model"></span></button>
 <h1>RuangDengar</h1>
 <button id="enter">Ketuk logo untuk masuk <span>→</span></button>
+<button id="credits" type="button" aria-haspopup="dialog" onclick="showCreators()">Pembuat RuangDengar</button>
+<style>
+#credits{display:block;margin:4px auto 0;color:#245544;font-size:13px;font-weight:700;padding:10px 16px;background:#f7f7f4dc;border:1px solid #17463733;border-radius:30px}
+#credits:hover,#credits:focus-visible{background:#164739;color:#fff}
+@media(max-height:480px){#credits{margin:0 auto;padding:5px 12px}}
+</style>
 </section>
 <section id="login" inert>
 <form id="access">
@@ -108,6 +114,15 @@
       </div>
     </footer>
     <nav id="bottom"></nav>
+    <template id="creator-list">
+      <dl class="rd-creators">
+        <dt>Pembuat pertama</dt>
+        <dd>I MADE ARY PREMADI PUTRA</dd>
+        <dt>Tim pembuat</dt>
+        <dd>FIKRI PUTRA SYAHBANI</dd>
+        <dd>Wikky Fawwaz Al Maki</dd>
+      </dl>
+    </template>
     <dialog id="modal"></dialog>
     <div id="toast" role="status"></div>
     <input hidden id="folder" type="file" multiple webkitdirectory />
@@ -117,9 +132,9 @@
     <script src="assets/press.js?v=090"></script>
     <script src="assets/spectrum.js?v=090"></script>
     <script src="assets/collection.js"></script>
-    <script src="assets/deck.js"></script>
+    <script src="assets/deck.js?v=091"></script>
     <script src="assets/drop.js"></script>
-    <script src="app.js?v=090"></script>
+    <script src="app.js?v=091"></script>
     <script type="module" src="assets/lobi.js?v=090"></script>
   </body>
 </html>
