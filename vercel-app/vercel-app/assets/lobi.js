@@ -76,7 +76,7 @@ function draw(now){
  const out=ease(clamp(phase/.74)),arrive=ease(clamp((phase-.39)/.59));
  logo.style.transform='translateY('+out*55+'px) scale('+(1+out*1.42)+')';
  logo.style.opacity=1-ease(clamp((phase-.22)/.49));
- for(const e of [intro.children[1],el('enter')]){
+ for(const e of [intro.children[1],el('enter'),el('credits')]){
   e.style.opacity=1-ease(clamp(phase/.39));e.style.transform='translateY('+out*76+'px)'
  }
  login.style.opacity=arrive;
@@ -90,10 +90,13 @@ function draw(now){
 requestAnimationFrame(draw);
 function toLogin(v){
  if(busy||done)return;
- target=+v;intro.inert=v;login.inert=true;
+ target=+v;intro.inert=v;
+ el('credits').style.visibility=v?'hidden':'visible';
+ login.inert=true;
  if(!v){el('foot').firstChild.textContent='01  /  03';logo.focus({preventScroll:true})}
 }
-logo.onclick=el('enter').onclick=()=>toLogin(true);
+logo.onclick=()=>toLogin(true);
+el('credits').addEventListener('click',()=>showCreators());
 el('back').onclick=()=>toLogin(false);
 host.onkeydown=e=>{if(e.key==='Escape')toLogin(false)};
 async function listen(demo){

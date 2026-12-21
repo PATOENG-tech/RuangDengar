@@ -22,10 +22,12 @@
 <section id="intro">
 <button id="emblem" aria-label="Masuk ke RuangDengar"><span id="model"></span></button>
 <h1>RuangDengar</h1>
-<button id="enter">Ketuk logo untuk mulai <span>→</span></button>
-<button id="credits" type="button" aria-haspopup="dialog" onclick="showCreators()">Pembuat RuangDengar</button>
+<div id="enter">Ketuk logo untuk mulai</div>
+<button id="credits" type="button" aria-haspopup="dialog">Pembuat RuangDengar</button>
 <style>
-#credits{display:block;margin:4px auto 0;color:#245544;font-size:13px;font-weight:700;padding:10px 16px;background:#f7f7f4dc;border:1px solid #17463733;border-radius:30px}
+#intro[inert],#login[inert]{pointer-events:none}
+#enter{cursor:default}
+#credits{position:relative;z-index:1;touch-action:manipulation;display:block;margin:4px auto 0;color:#245544;font-size:13px;font-weight:700;padding:10px 16px;background:#f7f7f4dc;border:1px solid #17463733;border-radius:30px}
 #credits:hover,#credits:focus-visible{background:#164739;color:#fff}
 @media(max-height:480px){#credits{margin:0 auto;padding:5px 12px}}
 </style>
@@ -45,7 +47,7 @@
 </div>
 </template>
     <aside>
-      <button class="brand" onclick="go('home')">
+      <button class="brand" onclick="playerHome()">
         <span class="logo"><img src="assets/mark.svg" alt="" /></span>RuangDengar
       </button>
       <div id="side"></div>
@@ -63,7 +65,7 @@
             <i data-i="chevron-right"></i>
           </button>
         </div>
-        <button class="mobilebrand" onclick="go('home')">
+        <button class="mobilebrand" onclick="playerHome()">
           <span class="logo"><img src="assets/mark.svg" alt="" /></span
           >RuangDengar
         </button>
@@ -129,9 +131,9 @@
     <script src="assets/press.js?v=090"></script>
     <script src="assets/spectrum.js?v=090"></script>
     <script src="assets/collection.js"></script>
-    <script src="assets/deck.js?v=091"></script>
+    <script src="assets/deck.js?v=092"></script>
     
-    <script src="app.js?v=091"></script>
-    <script type="module" src="assets/lobi.js?v=090"></script>
+    <script src="app.js?v=092"></script>
+    <script type="module" src="assets/lobi.js?v=092"></script>
   </body>
 </html>

@@ -1,9 +1,15 @@
 "use strict";
 let selected=0,focused=false,activeSong=-1,dragging=null,lastWheel=0;
 const serial=n=>String(n+1).padStart(2,"0");
+function playerHome(){
+ if(opening)return;
+ if(inserted===idx||changing){focused=true;selected=idx}
+ if(view!=='home')go('home');
+ else {paintRack();player()}
+}
 function deck(){
  return `<div class="rack">
- <div class="rackTop"><button onclick="setup()" class="rdMark"><span class="logo"><img src="assets/mark.svg" alt=""></span>RuangDengar</button>
+ <div class="rackTop"><button onclick="playerHome()" class="rdMark"><span class="logo"><img src="assets/mark.svg" alt=""></span>RuangDengar</button>
  <div class="functions"><button aria-label="Buka musik" onclick="sources()">${icon("folder-open")}<span>Buka musik</span></button><button aria-label="Koleksi" onclick="go('library')">${icon('library')}<span>Koleksi</span></button><button onclick="go('search','')" aria-label="Cari">${icon('search')}</button><button onclick="menu()" aria-label="Menu">${icon('ellipsis')}</button></div></div>
  <div class="readout"><div><h1 id="titleRD"></h1><button id="artistRD" onclick="go('album',selected)"></button></div><div id="numberRD"></div></div>
  <div id="stage">${machine()}<div id="rail"></div></div>
@@ -157,7 +163,8 @@ function updateRack(){
  syncPop(tracks[idx],mode,focused&&playing);
  document.body.classList.toggle('running',playing);
  $('stage').classList.toggle('loaded',focused);
- $('loadRD').innerHTML=focused?(icon((changing?resumeAfter:playing)?'pause':'play',true)+((changing?resumeAfter:playing)?'Jeda':'Putar')):'Putar album';
+ $('loadRD').style.display=focused?'':'none';
+ $('loadRD').innerHTML=focused?(icon((changing?resumeAfter:playing)?'pause':'play',true)+((changing?resumeAfter:playing)?'Jeda':'Putar')):'';
  $('hint').innerHTML=focused?'<button onclick="slide(0)">← Lihat album</button>':''+({server:"MusicBee",local:"Folder lokal",demo:"Demo"})[mode]+" · "+tracks.length+" lagu · Ketuk sampul untuk melihat lagu"+'';
  $('trackNo').textContent=serial(members(idx,false).indexOf(idx));
  $('counter').textContent=changing?'•••':fmt(audio.currentTime);

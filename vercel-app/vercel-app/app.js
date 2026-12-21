@@ -287,10 +287,10 @@ function albumPage(i){
  const t=tracks[i], a=members(i,false);
  return `<button class="returnAlbum" onclick="back(-1)">← &nbsp; Kembali</button>
  <section class="albumSheet"><div class="tint">${art(i)}</div>
- <button class="heroCase" onclick="unbox(${i},this)" aria-label="Putar album">${jacket(i)}</button>
+ <div class="heroCase" aria-hidden="true">${jacket(i)}</div>
  <div class="linerNotes"><small>ALBUM &nbsp; / &nbsp; ${a.length} LAGU &nbsp; · &nbsp; ${fmt(a.reduce((sum,k)=>sum+tracks[k].seconds,0))}</small>
  <h1>${esc(t.album)}</h1><p>${esc(t.album_artist||t.artist)}</p>
- <div class="actions"><button class="primary" onclick="unbox(${i})">${icon('play',true)} Putar album</button></div></div>
+ </div>
  </section><div class="trackHeading">Daftar lagu</div><div class="albumSongs" style="--lines:${Math.ceil(a.length/2)}">${a.map((k,n)=>`<div class="cut"><button onclick="unbox(${k})"><span>${serial(n)}</span><b>${esc(tracks[k].title)}</b><time>${fmt(tracks[k].seconds)}</time></button>${heart(k)}${btn("ellipsis","Opsi lagu","options("+k+","+n+")")}</div>`).join("")}</div>`
 }
 let opening=false;
@@ -617,7 +617,19 @@ function play(){
   if(e.name!=='AbortError')toast("Tekan Putar untuk mencoba lagi. Periksa file atau koneksi server.");
  })
 }
+// The footer starts the displayed album unless a track is already playing.
+function selectedAlbum(){
+ if(view==='album')return arg;
+ if(view==='home'&&!focused)return selected;
+ return null;
+}
 function toggle(){
+ const choice=selectedAlbum();
+ if(choice!=null && audio.paused && !changing && modalMode!=='big' &&
+    (inserted!==idx || tracks[choice].album_id!==tracks[idx].album_id)){
+   unbox(choice);
+   return;
+ }
  if(audio.paused&&inserted===idx&&!changing&&(!focused||view!=="home")){
    focused=true;selected=idx;go("home")
  }
